@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Completo de Raças — Lar &amp; Patas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <!-- Carrega o script.js para reutilizar o dicionário TRADUCAO_RACAS e a função traduzirRaca() -->
+  <script src="script.js" defer></script>
+  <style>
+    .header-racas {
+      background: #FFFFFF;
+      padding: 24px 40px;
+      border-bottom: 1px solid #EFE6DD;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .voltar-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 20px;
+      background: #D96B43;
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+    .voltar-btn:hover { background: #BF5630; }
+    .grid-racas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .cartao-raca-catalogo {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #EFE6DD;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 10px rgba(59, 40, 32, 0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cartao-raca-catalogo:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(59, 40, 32, 0.08);
+    }
+    .cartao-raca-catalogo img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #EFE6DD;
+    }
+    .cartao-raca-catalogo h3 {
+      margin: 12px 14px 4px;
+      font-size: 1.05rem;
+      color: #3B2820;
+    }
+    .cartao-raca-catalogo a {
+      margin: auto 14px 14px;
+      text-align: center;
+      padding: 8px;
+      background: #F4ECE4;
+      color: #D96B43;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cartao-raca-catalogo a:hover {
+      background: #D96B43;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-racas">
+    <div>
+      <h1>🐾 Lar &amp; Patas</h1>
+      <p style="margin: 4px 0 0; color: #7A665C;">Catálogo Completo de Raças de Cães</p>
+    </div>
+    <a href="index.html" class="voltar-btn">← Voltar para Adoção</a>
+  </header>
+
+  <main style="padding-top: 32px;">
+    <section>
+      <h2>Conheça todas as raças disponíveis</h2>
+      <p id="status-racas" class="mensagem">Carregando catálogo completo de raças...</p>
+      <div id="lista-todas-racas" class="grid-racas"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Lar &amp; Patas</strong> · Catálogo de Raças — Dog CEO API</p>
+  </footer>
+
+  <script>
+    async function carregarTodasRacas() {
+      const container = document.getElementById("lista-todas-racas");
+      const status = document.getElementById("status-racas");
+
+      try {
+        const racasObj = await consultar("/breeds/list/all");
+        const racas = Object.keys(racasObj);
+
+        // Ordena alfabeticamente pelo nome traduzido em PT-BR
+        racas.sort((a, b) => traduzirRaca(a).localeCompare(traduzirRaca(b), "pt-BR"));
+
+        container.innerHTML = "";
+        status.textContent = `Encontradas ${racas.length} raças. Carregando fotos...`;
+
+        for (const raca of racas) {
+          const nomePortugues = traduzirRaca(raca);
+
+          const card = document.createElement("div");
+          card.className = "cartao-raca-catalogo";
+
+          const img = document.createElement("img");
+          img.src = "https://images.dog.ceo/breeds/retriever-golden/n02099601_100.jpg";
+          img.alt = `Foto da raça ${nomePortugues}`;
+
+          const h3 = document.createElement("h3");
+          h3.textContent = nomePortugues;
+
+          const link = document.createElement("a");
+          // Envia o valor original em inglês na URL para o filtro do index.html funcionar
+          link.href = `index.html?raca=${raca}#secao-caes`;
+          link.textContent = "Ver para adoção";
+
+          card.appendChild(img);
+          card.appendChild(h3);
+          card.appendChild(link);
+          container.appendChild(card);
+
+          // Busca foto real da raça sem travar o carregamento da tela
+          fetch(`${API}/breed/${raca}/images/random`)
+            .then(res => res.json())
+            .then(data => { if (data.status === "success") img.src = data.message; })
+            .catch(() => {});
+        }
+
+        status.textContent = "";
+      } catch (erro) {
+        status.textContent = "Erro ao carregar o catálogo de raças.";
+        console.error(erro);
+      }
+    }
+
+    window.addEventListener("load", carregarTodasRacas);
+  </script>
+</body>
+</html>

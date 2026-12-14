@@ -1,0 +1,459 @@
+/* Site de adoção – Estilo Lar & Patas (100% conforme contrato do PDF) */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #FAF5F0;
+  color: #3B2820;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* Cabeçalho branco full-width */
+header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #EFE6DD;
+  padding: 16px 24px;
+}
+
+.header-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icone {
+  font-size: 1.6rem;
+  background: #FAF5F0;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid #EFE6DD;
+}
+
+header h1 { 
+  margin: 0; 
+  font-size: 1.35rem; 
+  color: #3B2820;
+  line-height: 1.1;
+}
+
+header small {
+  color: #7A665C;
+  font-size: 0.8rem;
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a { 
+  color: #5C4940; 
+  font-weight: 500; 
+  font-size: 0.95rem;
+  text-decoration: none; 
+  transition: color 0.2s;
+}
+
+nav a:hover { 
+  color: #D96B43; 
+}
+
+/* Botão terracota do menu */
+nav a.btn-nav {
+  background: #D96B43;
+  color: #FFFFFF;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+nav a.btn-nav:hover {
+  background: #BF5630;
+  color: #FFFFFF;
+}
+
+/* Main ocupa 100% para permitir o banner full-width dentro dele */
+main {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 60px;
+}
+
+/* Seções internas centralizadas */
+.secao-centralizada {
+  max-width: 1120px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+}
+
+/* Chamada principal (Hero Section) dentro do <main>, pegando de ponta a ponta */
+.destaque {
+  width: 100%;
+  min-height: 450px;
+  padding: 58px 24px 86px;
+  margin-bottom: 0;
+  background-color: #FAF3EB;
+  background-image: 
+    /* Patinha 1 (superior esquerda) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'%3E%3Cg fill='%23E5D6C7' fill-opacity='0.7'%3E%3Cellipse cx='35' cy='45' rx='8' ry='11' transform='rotate(-20 35 45)'/%3E%3Cellipse cx='52' cy='38' rx='8' ry='11' transform='rotate(-5 52 38)'/%3E%3Cellipse cx='68' cy='44' rx='8' ry='11' transform='rotate(15 68 44)'/%3E%3Cellipse cx='24' cy='58' rx='7' ry='10' transform='rotate(-35 24 58)'/%3E%3Cpath d='M32 68c0-9 10-15 20-15s20 6 20 15c0 7-7 11-20 11s-20-4-20-11z'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Patinha 2 (inferior esquerda) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 100 100'%3E%3Cg fill='%23E5D6C7' fill-opacity='0.65' transform='rotate(25 50 50)'%3E%3Cellipse cx='35' cy='45' rx='8' ry='11' transform='rotate(-20 35 45)'/%3E%3Cellipse cx='52' cy='38' rx='8' ry='11' transform='rotate(-5 52 38)'/%3E%3Cellipse cx='68' cy='44' rx='8' ry='11' transform='rotate(15 68 44)'/%3E%3Cellipse cx='24' cy='58' rx='7' ry='10' transform='rotate(-35 24 58)'/%3E%3Cpath d='M32 68c0-9 10-15 20-15s20 6 20 15c0 7-7 11-20 11s-20-4-20-11z'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Forma orgânica arredondada na extrema esquerda */
+    radial-gradient(ellipse 140px 260px at 0% 55%, #EFE4D8 98%, transparent 100%),
+    /* Curva suave e difusa (sem linha reta) dissolvendo a borda da foto */
+    radial-gradient(ellipse 58% 130% at 24% 50%, #FAF3EB 52%, rgba(250, 243, 235, 0.82) 66%, rgba(250, 243, 235, 0.35) 80%, rgba(250, 243, 235, 0) 95%),
+    /* Suavização extra horizontal para telas muito largas */
+    linear-gradient(90deg, #FAF3EB 34%, rgba(250, 243, 235, 0.75) 47%, rgba(250, 243, 235, 0.2) 58%, rgba(250, 243, 235, 0) 70%),
+    /* Foto encostada até a borda direita */
+    url("hero-pet.jpg");
+  background-size: 
+    58px 58px,
+    48px 48px,
+    240px 100%,
+    100% 100%,
+    100% 100%,
+    auto 114%;
+  background-position: 
+    4% 26%,
+    3% 72%,
+    left center,
+    center center,
+    center center,
+    right 22%;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid #EAE0D5;
+  position: relative;
+}
+
+.destaque-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.destaque-texto {
+  max-width: 550px;
+  position: relative;
+  z-index: 2;
+}
+
+.destaque h2 {
+  font-size: 2.35rem;
+  line-height: 1.18;
+  color: #3B2820;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.destaque p {
+  color: #5C4940;
+  margin-bottom: 28px;
+  font-size: 1.05rem;
+  max-width: 480px;
+}
+
+/* Botões lado a lado na mesma linha */
+.destaque-botoes {
+  display: flex;
+  gap: 14px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.btn-secundario {
+  background: #FFFFFF;
+  color: #3B2820;
+  border: 1px solid #DFD3C8;
+}
+
+.btn-secundario:hover {
+  background: #FAF5F0;
+}
+
+/* Responsivo para telas menores */
+@media (max-width: 860px) {
+  .destaque {
+    background-image: 
+      linear-gradient(180deg, rgba(250, 243, 235, 0.94) 55%, rgba(250, 243, 235, 0.45) 100%),
+      url("hero-pet.jpg");
+    background-size: 100% 100%, cover;
+    background-position: center, center 20%;
+  }
+  .destaque-botoes {
+    flex-wrap: wrap;
+  }
+}
+
+h2 { 
+  color: #3B2820; 
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Barra de Filtro estilo "Cartão Flutuante" sobrepondo a borda do banner */
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  background: #FFFFFF;
+  padding: 20px 26px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(59, 40, 32, 0.07);
+  border: 1px solid #EFE6DD;
+  margin-top: -44px;
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 5;
+}
+
+.filtro-grupo {
+  flex: 1 1 260px;
+}
+
+.filtro-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-secundario-link {
+  background: #F4ECE4;
+  color: #D96B43;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-secundario-link:hover {
+  background: #D96B43;
+  color: #FFFFFF;
+}
+
+/* Grade de Cartões dos Pets */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #EFE6DD;
+  box-shadow: 0 4px 14px rgba(59, 40, 32, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cartao:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(59, 40, 32, 0.08);
+}
+
+.cartao-foto {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: #EFE6DD;
+}
+
+.cartao h3 { 
+  margin: 14px 16px 4px; 
+  font-size: 1.2rem;
+  color: #3B2820;
+}
+
+.cartao p { 
+  margin: 4px 16px; 
+  font-size: 0.9rem;
+  color: #7A665C;
+}
+
+/* Etiqueta (Tag) estilo pílula */
+.cartao-raca { 
+  display: inline-block;
+  align-self: flex-start;
+  background: #F4ECE4;
+  color: #6E5B52;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize; 
+  margin-top: 8px !important;
+}
+
+.cartao button { 
+  margin: 16px; 
+  width: calc(100% - 32px);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Cards de Benefícios ("Por que adotar no Lar & Patas?") */
+.grade-beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cartao-beneficio {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #FFFFFF;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #EFE6DD;
+  box-shadow: 0 4px 12px rgba(59, 40, 32, 0.03);
+}
+
+.icone-beneficio {
+  font-size: 1.4rem;
+  background: #FAF5F0;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #EFE6DD;
+}
+
+.cartao-beneficio h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #3B2820;
+}
+
+.cartao-beneficio p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #7A665C;
+}
+
+/* Perguntas Frequentes */
+.faq-item {
+  background: #FFFFFF;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #EFE6DD;
+  margin-bottom: 12px;
+}
+
+.faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #3B2820;
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  color: #6E5B52;
+  font-size: 0.95rem;
+}
+
+/* Formulário de Adoção */
+form {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  background: #FFFFFF;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #EFE6DD;
+  box-shadow: 0 4px 14px rgba(59, 40, 32, 0.04);
+}
+
+label { 
+  display: block; 
+  font-weight: 600; 
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+input:not([type="radio"], [type="checkbox"]), select, textarea {
+  padding: 10px 14px;
+  border: 1px solid #DFD3C8;
+  border-radius: 8px;
+  background: #FAF8F5;
+  color: #3B2820;
+  font: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #D96B43;
+  background: #FFFFFF;
+}
+
+form input:not([type="radio"], [type="checkbox"]), textarea { width: 100%; }
+
+input:user-invalid, textarea:user-invalid { border-color: #c62828; }
+input[readonly] { background: #F0E8E0; }
+
+fieldset {
+  border: 1px solid #DFD3C8;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+fieldset label, .linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  margin-bottom: 0;
+}
+
+/* Botões padrão */
+button {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #D96B43;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover { background: #BF5630; }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+.mensagem { font-weight: 600; color: #D96B43; }
+
+footer {
+  padding: 24px;
+  background: #FFFFFF;
+  border-top: 1px solid #EFE6DD;
+  color: #7A665C;
+  text-align: center;
+  font-size: 0.9rem;
+}

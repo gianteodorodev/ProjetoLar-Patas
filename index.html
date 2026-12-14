@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lar &amp; Patas - Encontre o companheiro ideal para sua vida</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- TODO 1: cabeçalho (header) com o nome do site e o menu (nav) -->
+  <header> 
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icone">🐾</span>
+        <div>
+          <h1>Lar &amp; Patas</h1>
+          <small>Encontre o companheiro ideal para sua vida</small>
+        </div>
+      </div>
+
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#secao-caes">Adotar</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="racas.html">Ver Todas as Raças</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#secao-adocao" class="btn-nav">Quero Adotar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Todo o conteúdo principal fica dentro de <main> conforme o contrato do PDF -->
+  <main>
+    <!-- TODO 2: chamada principal (section com class="destaque") pegando de ponta a ponta -->
+    <section class="destaque">
+      <div class="destaque-container">
+        <div class="destaque-texto">
+          <h2>Não escolha apenas pela foto. Encontre um companheiro que combine com sua rotina.</h2>
+          <p>Adote com responsabilidade. Conectamos animais resgatados a lares compatíveis com seu estilo de vida.</p>
+          <div class="destaque-botoes">
+            <a href="#secao-adocao"><button type="button">Fazer Quiz de Compatibilidade 🐾</button></a>
+            <a href="#secao-caes"><button type="button" class="btn-secundario">Ver todos os animais</button></a>
+          </div>
+        </div>
+      </div>
+    </section>    
+
+    <!-- TODO 3 e 4: Barra de Filtro Flutuante + Vitrine -->
+    <section id="secao-caes" class="secao-centralizada">
+      <div class="filtro">
+        <div class="filtro-grupo">
+          <label for="filtro-raca">Raça do companheiro:</label>
+          <select id="filtro-raca">
+            <option value="">Todas as raças</option>
+          </select>
+        </div>
+        <div class="filtro-acoes">
+          <button id="botao-buscar" type="button">🔍 Buscar Amigo</button>
+          <a href="racas.html" class="btn-secundario-link">Ver Catálogo de Todas as Raças →</a>
+        </div>
+      </div>
+
+      <h2>Pets em destaque aguardando um lar</h2>
+      <p id="status" class="mensagem" aria-live="polite"></p>
+
+      <!-- Onde os cartões clonados pelo JS vão aparecer -->
+      <div id="lista-caes" class="grade"></div>
+
+      <!-- Molde de cartão (textos vazios conforme contrato do JS) -->
+      <template id="modelo-cartao">
+        <article class="cartao">
+          <img class="cartao-foto" src="" alt="">
+          <h3 class="cartao-nome"></h3>
+          <p class="cartao-raca"></p>
+          <p class="cartao-idade"></p>
+          <p class="cartao-porte"></p>
+          <button class="botao-adotar" type="button">Conhecer e Adotar</button>
+        </article>
+      </template>
+    </section>
+
+    <!-- Seção "Por que adotar no Lar & Patas?" -->
+    <section id="como-funciona" class="secao-centralizada">
+      <h2>Por que adotar no Lar &amp; Patas?</h2>
+      <div class="grade-beneficios">
+        <article class="cartao-beneficio">
+          <div class="icone-beneficio">❤️</div>
+          <div>
+            <h3>Match Comportamental</h3>
+            <p>Conectamos o estilo de vida da sua família ao temperamento e porte ideais do animal.</p>
+          </div>
+        </article>
+        <article class="cartao-beneficio">
+          <div class="icone-beneficio">🤝</div>
+          <div>
+            <h3>Acompanhamento pós-adoção</h3>
+            <p>Orientação e apoio nos primeiros dias para garantir uma adaptação tranquila e feliz.</p>
+          </div>
+        </article>
+        <article class="cartao-beneficio">
+          <div class="icone-beneficio">🛡️</div>
+          <div>
+            <h3>Adoção Responsável</h3>
+            <p>Processo seguro e transparente para proteger cães resgatados e garantir lares definitivos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Desafio Opcional: Perguntas Frequentes com details e summary -->
+    <section id="faq" class="secao-centralizada">
+      <h2>Perguntas Frequentes</h2>
+      <details class="faq-item">
+        <summary>Como funciona o processo de adoção?</summary>
+        <p>Escolha um cão na vitrine acima, clique em "Conhecer e Adotar" e preencha o formulário abaixo. Nossa equipe entrará em contato para agendar uma conversa.</p>
+      </details>
+      <details class="faq-item">
+        <summary>A adoção tem algum custo?</summary>
+        <p>Não! A adoção é totalmente gratuita. Pedimos apenas o compromisso de amor, cuidados veterinários e alimentação adequada.</p>
+      </details>
+    </section>
+
+    <!-- TODO 5: Formulário de Adoção -->
+    <section id="secao-adocao" class="secao-centralizada">
+      <h2>Formulário de Adoção</h2>
+      <form id="formulario">
+        <div>
+          <label for="cao-escolhido">Cão escolhido:</label>
+          <input type="text" id="cao-escolhido" name="cao-escolhido" readonly required placeholder="Selecione um pet na lista acima">
+        </div>
+
+        <div>
+          <label for="nome-adotante">Seu nome completo:</label>
+          <input type="text" id="nome-adotante" name="nome-adotante" required placeholder="Ex: Ana Paula Souza">
+        </div>
+
+        <div>
+          <label for="email-adotante">E-mail:</label>
+          <input type="email" id="email-adotante" name="email-adotante" required placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div>
+          <label for="telefone-adotante">Telefone (apenas números com DDD):</label>
+          <input 
+            type="tel" 
+            id="telefone-adotante" 
+            name="telefone-adotante" 
+            required 
+            pattern="[0-9]{10,11}" 
+            title="Digite 10 ou 11 números (DDD + telefone, sem espaços ou traços)"
+            placeholder="Ex: 31988887777"
+          >
+        </div>
+
+        <fieldset>
+          <legend>Tipo de moradia:</legend>
+          <label>
+            <input type="radio" name="moradia" value="casa-quintal" required>
+            Casa com quintal fechado
+          </label>
+          <label>
+            <input type="radio" name="moradia" value="casa-sem-quintal">
+            Casa sem quintal
+          </label>
+          <label>
+            <input type="radio" name="moradia" value="apartamento">
+            Apartamento
+          </label>
+        </fieldset>
+
+        <div>
+          <label for="motivo-adocao">Por que você quer adotar este companheiro?</label>
+          <textarea id="motivo-adocao" name="motivo-adocao" rows="4" required placeholder="Conte um pouco sobre sua rotina, espaço e experiência com pets..."></textarea>
+        </div>
+
+        <label class="linha">
+          <input type="checkbox" id="compromisso" name="compromisso" required>
+          Comprometo-me a cuidar do bem-estar, alimentação, vacinas e saúde do animal por toda a vida.
+        </label>
+
+        <button type="submit">Enviar pedido de adoção</button>
+      </form>
+
+      <p id="confirmacao" class="mensagem" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- TODO 6: rodapé (footer) -->
+  <footer>
+    <p><strong>Lar &amp; Patas — Adote um Amigo</strong> · Site fictício desenvolvido para fins educacionais. Nenhuma adoção real é processada por esta página.</p>
+  </footer>
+</body>
+</html>
